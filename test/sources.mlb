@@ -1,0 +1,15 @@
+(* Test executable basis: the combinatorics library plus the harness, helpers,
+   and per-feature suites. *)
+$(SML_LIB)/basis/basis.mlb
+
+../src/combinatorics.mlb
+
+harness.sml
+support.sml
+test_permutations.sml
+test_combinations.sml
+test_partitions.sml
+test_graycode.sml
+test_counting.sml
+entry.sml
+main.sml

@@ -1,0 +1,7 @@
+(* MLB for the sml-combinatorics library: the Basis library plus the
+ * combinatorics sources. Consumers (the test suite, examples) reference this
+ * file to bring `structure Combinatorics` into scope. There are no external
+ * dependencies -- the library is Basis-only and pure. *)
+$(SML_LIB)/basis/basis.mlb
+combinatorics.sig
+combinatorics.sml
