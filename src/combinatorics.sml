@@ -119,10 +119,11 @@ struct
       end
 
   (* n-bit reflected binary Gray code via the closed form g(i) = i xor (i>>1),
-     for i = 0 .. 2^n - 1. Built with IntInf internally to stay overflow-safe
-     for large n, then narrowed to `int` code words. *)
+     for i = 0 .. 2^n - 1. n is capped at 30, the largest n for which 2^n fits
+     a 32-bit `int`, so both compilers accept the same arguments. *)
   fun grayCode n =
     if n < 0 then raise Domain
+    else if n > 30 then raise Size
     else
       let
         val count = IntInf.toInt (IntInf.pow (2, n))

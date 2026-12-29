@@ -17,7 +17,7 @@ intentionally out of scope here.
 
 ## Status
 
-- 149 assertions, green on MLton and Poly/ML.
+- 153 assertions, green on MLton and Poly/ML.
 - Basis-library only — no external or vendored dependencies; the repo builds
   standalone.
 - **Pure & deterministic**: all counting functions return `IntInf.int`, so they
@@ -113,6 +113,7 @@ the signature is visible to consumers.
   integer code words via the closed form `g(i) = i xor (i div 2)`. Consecutive
   entries — and the wrap-around last/first pair — differ in exactly one bit,
   and the sequence is a permutation of `0 .. 2^n - 1`. `grayCode 0 = [0]`.
+  Raises `Domain` for `n < 0` and `Size` for `n > 30`, on both compilers.
 - **Counting is exact over `IntInf`.** `factorial n` and `catalan n` raise
   `Domain` for `n < 0`. `nCr n k` and `nPr n k` are `0` when `k < 0` or
   `k > n`; `nCr` satisfies the symmetry `nCr n k = nCr n (n-k)` and Pascal's
@@ -130,7 +131,7 @@ make example     # build + run examples/demo.sml
 make clean
 ```
 
-Both compilers run the same strict-TDD suite (**149 assertions**), seeded with
+Both compilers run the same strict-TDD suite (**153 assertions**), seeded with
 closed-form vectors and cross-checks: permutation/combination counts equal
 `nPr`/`nCr`; the lexicographic ordering of permutations and combinations is
 pinned to hand-listed sequences; `nextPermutation` unfolds exactly to
