@@ -77,6 +77,15 @@ struct
                ("grayCode " ^ Int.toString n ^ " covers 0..2^n-1")
                (isPermutationOfRange n (C.grayCode n)))
           [0, 1, 2, 3, 4, 5]
+
+      val () = Harness.section "grayCode: argument range"
+      fun outcome n =
+        (ignore (C.grayCode n); "returned")
+        handle Domain => "Domain" | Size => "Size" | _ => "other exception"
+      val () = Harness.checkString "grayCode ~1 raises Domain" ("Domain", outcome ~1)
+      val () = Harness.checkString "grayCode 31 raises Size" ("Size", outcome 31)
+      val () = Harness.checkString "grayCode 62 raises Size" ("Size", outcome 62)
+      val () = Harness.checkString "grayCode 1000 raises Size" ("Size", outcome 1000)
     in
       ()
     end

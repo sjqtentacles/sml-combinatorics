@@ -29,6 +29,8 @@
      - `grayCode n` returns the `n`-bit reflected binary Gray code as the
        sequence of `2^n` integer code words, so consecutive entries (and the
        wrap-around pair) differ in exactly one bit. `grayCode 0 = [0]`.
+       Raises `Domain` for n < 0 and `Size` for n > 30 (on every compiler,
+       whatever the width of its `int`).
 
    Counting conventions (all exact, over `IntInf.int`):
      - `factorial n` = n!  for n >= 0  (raises `Domain` for n < 0).
@@ -60,7 +62,8 @@ sig
   val partitions : int -> int list list
 
   (* n-bit reflected binary Gray code: 2^n integer code words, consecutive
-     (and wrap-around) entries differing in exactly one bit. *)
+     (and wrap-around) entries differing in exactly one bit. Raises Domain
+     for n < 0 and Size for n > 30. *)
   val grayCode : int -> int list
 
   (* ---- counting (exact, over IntInf) ---- *)
